@@ -1,0 +1,491 @@
+<<<<<<< HEAD
+:root {
+    --bg-light: #f7f9fc;
+    --text-light: #333;
+    --card-light: #fff;
+    --bg-dark: #1e1e1e;
+    --text-dark: #f0f0f0;
+    --card-dark: #2c2c2c;
+    --accent: #355cff;
+    --anim-speed: .4s;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    padding: 0;
+    transition: background-color .3s, color .3s;
+}
+
+.theme-dark {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+.theme-light {
+    background-color: var(--bg-light);
+    color: var(--text-light);
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+}
+
+body {
+  display: flex;
+}
+
+#sidebar {
+  width: 60px;
+  background: #611361;
+  height: 100vh;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  padding: 0.5rem 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+#sidebar button {
+  width: 40px;
+  height: 40px;
+  margin: 0.5rem 0;
+  font-size: 1.5rem;
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#sidebar button:hover {
+  background: #cb5aed;
+}
+.col-lg-7 {
+  padding-top: 1.5rem;
+}
+.col-lg-4 {
+  padding-top: 1.5rem;
+}
+#main-content {
+  flex-grow: 1;
+  padding: 1rem;
+}
+/* Dark theme card style */
+.theme-dark .card {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+/* Light theme card style */
+.theme-light .card {
+  background-color: #fff !important;
+  color: #000 !important;
+}
+
+.btn-purple {
+    background-color: purple !important;
+    color: white !important;
+}
+.btn-purple:hover {
+    background-color: #cb5aed !important;
+    color: rgb(19, 19, 19) !important;
+}
+ .btn-outline-purple {
+    color: #800080;                 /* Purple text */
+    border: 2px solid #800080;      /* Purple border */
+    background-color: transparent;  /* No fill */
+  }
+  .btn-outline-purple:hover {
+    background-color: #800080;         /* Purple background on hover */
+    color: #fff;                       /* White text on hover */
+    border-color: #800080;             /* Keep border purple */    
+    box-shadow: 0 4px 12px rgba(128, 0, 128, 0.3);
+  }
+.card-soft {
+    border: 2px solid #800080;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .06)
+}
+.Logo-text {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: rgb(168, 12, 168);
+}   
+hr {
+    border: 2px solid #800080;
+}
+.section-title {
+    font-weight: 700;
+    letter-spacing: .2px;
+    color: rgb(0, 0, 0);
+}
+
+.bg-thumbnail {
+    height: 80px;
+    width: auto;
+    margin-right: 10px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform var(--anim-speed), border-color var(--anim-speed);
+}
+
+.bg-thumbnail.selected {
+    border-color: var(--accent);
+    transform: scale(1.04)
+}
+
+.bg-light-running {
+    background-color: #d4edda !important
+}
+
+.bg-light-finished {
+    background-color: #f8d7da !important
+}
+
+.folder-pill {
+    padding: .45rem .75rem;
+    border-radius: 999px;
+    cursor: pointer;
+    border: 1px solid rgba(0, 0, 0, .06);
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    user-select: none;
+    transition: background var(--anim-speed), color var(--anim-speed), transform var(--anim-speed);
+}
+
+.folder-pill:hover {
+    transform: translateY(-1px)
+}
+
+.folder-pill.active {
+    background: purple;
+    color: #fff;
+    border-color: transparent
+}
+
+.folder-dot {
+    width: .85rem;
+    height: .85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 0, 0, .15)
+}
+
+.folder-actions button {
+    border: 0;
+    background: transparent;
+    padding: 0 .25rem
+}
+
+.folder-icon {
+    font-size: 1rem;
+    line-height: 1
+}
+
+.search-input {
+    border-radius: 999px
+}
+
+.preview-frame {
+    width: 130px;
+    height: 90px;
+    border: 2px solid #000
+}
+
+/* Lite modal (for reassignment) */
+.modal-backdrop-lite {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity var(--anim-speed);
+}
+
+.modal-backdrop-lite.show {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-card {
+    background: #fff;
+    color: #222;
+    border-radius: 16px;
+    padding: 18px;
+    width: min(640px, 92vw);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+    transform: translateY(10px);
+    transition: transform var(--anim-speed);
+}
+
+.modal-backdrop-lite.show .modal-card {
+    transform: none;
+}
+
+.theme-dark .modal-card {
+    background: #2c2c2c;
+    color: #f0f0f0
+}
+
+/* Global Settings Drawer */
+.settings-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(520px, 92vw);
+    background: var(--card-light);
+    color: #111;
+    box-shadow: -24px 0 60px rgba(0, 0, 0, .35);
+    transform: translateX(100%);
+    transition: transform var(--anim-speed);
+    z-index: 2200;
+    padding: 18px 18px 26px 18px;
+    overflow: auto;
+}
+
+.theme-dark .settings-drawer {
+    background: var(--card-dark);
+    color: #f0f0f0
+}
+
+/* Dark theme — force the close button to appear white */
+.theme-dark .btn-close {
+  filter: invert(1) brightness(2);
+}
+
+.settings-drawer.open {
+    transform: none;
+}
+
+.settings-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.settings-section {
+    border: 2px solid #800080;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+
+/* Smooth list item appearance */
+#activities .card {
+    transition: transform var(--anim-speed), opacity var(--anim-speed);
+=======
+:root {
+    --bg-light: #f7f9fc;
+    --text-light: #333;
+    --card-light: #fff;
+    --bg-dark: #1e1e1e;
+    --text-dark: #f0f0f0;
+    --card-dark: #2c2c2c;
+    --accent: #355cff;
+    --anim-speed: .4s;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    padding: 1rem;
+    transition: background-color .3s, color .3s;
+}
+
+.theme-dark {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+.theme-light {
+    background-color: var(--bg-light);
+    color: var(--text-light);
+}
+
+.sidebar {
+    position: sticky;
+    top: 1rem
+}
+
+.card-soft {
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .06)
+}
+
+.section-title {
+    font-weight: 700;
+    letter-spacing: .2px
+}
+
+.bg-thumbnail {
+    height: 80px;
+    width: auto;
+    margin-right: 10px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform var(--anim-speed), border-color var(--anim-speed);
+}
+
+.bg-thumbnail.selected {
+    border-color: var(--accent);
+    transform: scale(1.04)
+}
+
+.bg-light-running {
+    background-color: #d4edda !important
+}
+
+.bg-light-finished {
+    background-color: #f8d7da !important
+}
+
+.folder-pill {
+    padding: .45rem .75rem;
+    border-radius: 999px;
+    cursor: pointer;
+    border: 1px solid rgba(0, 0, 0, .06);
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    user-select: none;
+    transition: background var(--anim-speed), color var(--anim-speed), transform var(--anim-speed);
+}
+
+.folder-pill:hover {
+    transform: translateY(-1px)
+}
+
+.folder-pill.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: transparent
+}
+
+.folder-dot {
+    width: .85rem;
+    height: .85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 0, 0, .15)
+}
+
+.folder-actions button {
+    border: 0;
+    background: transparent;
+    padding: 0 .25rem
+}
+
+.folder-icon {
+    font-size: 1rem;
+    line-height: 1
+}
+
+.search-input {
+    border-radius: 999px
+}
+
+.preview-frame {
+    width: 130px;
+    height: 90px;
+    border: 2px solid #000
+}
+
+/* Lite modal (for reassignment) */
+.modal-backdrop-lite {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity var(--anim-speed);
+}
+
+.modal-backdrop-lite.show {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-card {
+    background: #fff;
+    color: #222;
+    border-radius: 16px;
+    padding: 18px;
+    width: min(640px, 92vw);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+    transform: translateY(10px);
+    transition: transform var(--anim-speed);
+}
+
+.modal-backdrop-lite.show .modal-card {
+    transform: none;
+}
+
+.theme-dark .modal-card {
+    background: #2c2c2c;
+    color: #f0f0f0
+}
+
+/* Global Settings Drawer */
+.settings-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(520px, 92vw);
+    background: var(--card-light);
+    color: #111;
+    box-shadow: -24px 0 60px rgba(0, 0, 0, .35);
+    transform: translateX(100%);
+    transition: transform var(--anim-speed);
+    z-index: 2200;
+    padding: 18px 18px 26px 18px;
+    overflow: auto;
+}
+
+.theme-dark .settings-drawer {
+    background: var(--card-dark);
+    color: #f0f0f0
+}
+
+.settings-drawer.open {
+    transform: none;
+}
+
+.settings-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.settings-section {
+    border: 1px dashed rgba(0, 0, 0, .12);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.theme-dark .settings-section {
+    border-color: rgba(255, 255, 255, .12);
+}
+
+/* Smooth list item appearance */
+#activities .card {
+    transition: transform var(--anim-speed), opacity var(--anim-speed);
+>>>>>>> efe036b (Add new codes plus updates)
+}
