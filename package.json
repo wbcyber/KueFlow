@@ -1,7 +1,7 @@
 {
-  "name": "cuevora",
+  "name": "kueflow",
   "version": "1.0.0",
-  "description": "Cuevora Event Organizer",
+  "description": "KueFlow Event Organizer",
   "author": "Daniel John",
   "main": "electron/main.js",
   "scripts": {
@@ -16,8 +16,8 @@
     "electron-builder": "^26.0.12"
   },
  "build": {
-    "appId": "com.cuevora.eventorganizer",
-    "productName": "Cuevora",
+    "appId": "com.kueflow.eventorganizer",
+    "productName": "KueFlow",
 
     "directories": {
         "output": "dist"
@@ -29,7 +29,7 @@
 
     "win": {
         "target": "nsis",
-        "icon": "assets/icons/icon.ico"
+        "icon": "assets/icons/appIcon.ico"
     },
 
     "nsis": {

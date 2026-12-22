@@ -22,5 +22,5 @@ app.get('/backgrounds', (req, res) => {
 });
 
 app.listen(PORT, () => {
-    console.log(`Cuevora is now running. Open http://localhost:${PORT}/primary.html`);
+    console.log(`KueFlow is now running. Open http://localhost:${PORT}/primary.html`);
 });

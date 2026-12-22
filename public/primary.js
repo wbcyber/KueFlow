@@ -11,11 +11,12 @@ let editIndex = null, isCovered = false, isLogo = false, isClockShown = false, c
 let preview = document.getElementById('projector-preview');
 let currentFolderId = localStorage.getItem('currentFolderId') || settings.defaultFolderId || 'default';
 let folderToDelete = null;
+let projectorOpen = false;
 
 /* ===================== DEFAULT FOLDER & ORDER BOOTSTRAP ===================== */
 /*function ensureDefaultFolder() {
   if (!folders.some(f => f.id === 'default')) {
-    folders.unshift({ id: 'default', name: 'General', color: '#00d4c8', icon: '⭐', default: true, order: 0 });
+    folders.unshift({ id: 'default', name: 'General', color: '#c2410c', icon: '⭐', default: true, order: 0 });
     saveFolders();
   }
   folders.sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).forEach((f, i) => { f.order = i; });
@@ -26,7 +27,7 @@ function ensureDefaultFolder() {
     folders.unshift({ 
       id: 'default', 
       name: 'General', 
-      color: '#00d4c8',
+      color: '#c2410c',
       icon: '⭐', 
       default: true, 
       order: 0 
@@ -68,11 +69,11 @@ function applyTheme() {
   if (themeBtn) themeBtn.textContent = isDark ? "🌙" : "🔆";
   const foldercolor = document.getElementById('folder-color');
   if (foldercolor) {
-    foldercolor.style.color = isDark ? '#00d4c8' : '#0b1b3a';
+    foldercolor.style.color = isDark ? '#ffffff' : '#0b1b3a';
   }
    const activitycolor = document.getElementById('Activity-color');
   if (activitycolor) {
-    activitycolor.style.color = isDark ? '#00d4c8' : '#0b1b3a';
+    activitycolor.style.color = isDark ? '#ffffff' : '#0b1b3a';
   }
   
 
@@ -111,6 +112,7 @@ serviceStartInput.onchange = () => { serviceStartTime = serviceStartInput.value;
 function openProjector() {
 
     window.electron.openProjector();
+    setProjectorOpen(true);
 
     setTimeout(() => {
 
@@ -121,19 +123,44 @@ function openProjector() {
 
 }
 
-function showLogo() { isLogo = !isLogo; updateProjector(isLogo ? 'logo' : 'unlogo'); document.getElementById('logo-btn').style.backgroundColor = isLogo ? 'lightblue' : ''; }
-function coverProjector() { isCovered = !isCovered; updateProjector(isCovered ? 'cover' : 'uncover'); document.getElementById('cover-btn').style.backgroundColor = isCovered ? 'lightgrey' : ''; }
+function setProjectorOpen(open) {
+    projectorOpen = open;
+    const openButton = document.querySelector(".btn-open-projector");
+    if (openButton) {
+        openButton.classList.toggle("active", open);
+        openButton.setAttribute("aria-pressed", open ? "true" : "false");
+        openButton.textContent = open ? "Projector Open" : "Open Projector";
+    }
+}
+
+if (window.electron && window.electron.onProjectorState) {
+    window.electron.onProjectorState((state) => setProjectorOpen(!!state.open));
+}
+
+function showLogo() {
+  isLogo = !isLogo;
+  updateProjector(isLogo ? 'logo' : 'unlogo');
+  document.getElementById('logo-btn').classList.toggle('active', isLogo);
+  document.getElementById('logo-btn').setAttribute('aria-pressed', isLogo ? 'true' : 'false');
+}
+function coverProjector() {
+  isCovered = !isCovered;
+  updateProjector(isCovered ? 'cover' : 'uncover');
+  document.getElementById('cover-btn').classList.toggle('active', isCovered);
+  document.getElementById('cover-btn').setAttribute('aria-pressed', isCovered ? 'true' : 'false');
+}
 
 // Robust clock override (plus smooth handling)
 function toggleClock() {
   const now = new Date();
   const currentTime = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
   isClockShown = !isClockShown;
+  document.getElementById('clock-btn').classList.toggle('active', isClockShown);
+  document.getElementById('clock-btn').setAttribute('aria-pressed', isClockShown ? 'true' : 'false');
 
   if (isClockShown) {
     updateProjector('clock-override', 'on');     // full-screen clock, hide activityPanel
     updateProjector('clock-tick', currentTime);  // immediate first render
-    document.getElementById('clock-btn').style.backgroundColor = 'lightgrey';
     if (clockInterval) { clearInterval(clockInterval); }
     clockInterval = setInterval(() => {
       const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
@@ -141,7 +168,6 @@ function toggleClock() {
     }, 1000);
   } else {
     if (clockInterval) { clearInterval(clockInterval); clockInterval = null; }
-    document.getElementById('clock-btn').style.backgroundColor = '';
     updateProjector('clock-override', 'off');    // restore split view, show activityPanel
   }
 }
@@ -194,8 +220,11 @@ function addActivity() {
     targetIndex = activities.length - 1;
   }
 
-  saveActivities(); renderActivities();
-  setTimeout(() => { const items = document.querySelectorAll('#activities .activity'); if (items[targetIndex]) items[targetIndex].scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100);
+  saveActivities();
+  searchInput.value = '';
+  if (currentFolderId !== folderId) setCurrentFolder(folderId);
+  else renderActivities();
+  scrollToActivity(targetIndex);
 
   // clear form
   document.getElementById('activity-name').value = '';
@@ -203,6 +232,15 @@ function addActivity() {
   document.getElementById('activity-seconds').value = '';
   document.getElementById('activity-start-time').value = '';
   populateFolderSelect();
+}
+
+function scrollToActivity(index) {
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const activity = document.querySelector(`#activities .activity[data-index="${index}"]`);
+      activity?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
 }
 
 function formatTime(sec) { const m = Math.floor(sec / 60).toString().padStart(2, '0'); const s = (sec % 60).toString().padStart(2, '0'); return `${m}:${s}`; }
@@ -264,7 +302,7 @@ function renderActivities() {
       : (i === currentIndex)
         ? `<button onclick="resumeActivity()" class="btn btn-info btn-sm">Resume</button>
          <button onclick="stopActivity()" class="btn btn-danger btn-sm">Stop</button>`
-        : `<button onclick="startActivity(${i})" class="btn btn-purple btn-sm" ${currentIndex !== null ? 'disabled' : ''}>Start</button>`;
+        : `<button onclick="startActivity(${i})" class="btn btn-start btn-sm" ${currentIndex !== null ? 'disabled' : ''}>Start</button>`;
 
     div.innerHTML = `
     <div class="d-flex justify-content-between align-items-center">
@@ -440,7 +478,7 @@ function renderFolders() {
 function createFolder() {
   const name = (document.getElementById('new-folder-name').value || '').trim();
   const icon = (document.getElementById('new-folder-icon').value || '📁').trim();
-  const color = document.getElementById('new-folder-color').value || '#00d4c8';
+  const color = document.getElementById('new-folder-color').value || '#c2410c';
   if (!name) return;
 
   const id = 'f_' + Math.random().toString(36).slice(2, 9);
@@ -455,7 +493,7 @@ function renameFolder(id) {
   const f = folders.find(x => x.id === id); if (!f) return;
   const newName = prompt('Rename folder:', f.name); if (newName === null) return;
   const newIcon = prompt('Icon (emoji or 1–3 chars):', f.icon || '📁'); if (newIcon === null) return;
-  const newColor = prompt('Hex color (e.g. #ffb020):', f.color || '#00d4c8'); if (newColor === null) return;
+  const newColor = prompt('Hex color (e.g. #ff8a3d):', f.color || '#c2410c'); if (newColor === null) return;
   f.name = (newName.trim() || f.name); f.icon = (newIcon.trim() || f.icon); f.color = (/^#([0-9a-f]{3}){1,2}$/i.test(newColor.trim()) ? newColor.trim() : f.color);
   saveFolders(); renderFolders(); populateFolderSelect(); populateSettingsFolderSelects();
 }
@@ -524,7 +562,7 @@ function populateSettingsFolderSelects() {
     <span style="width:1.1rem;height:1.1rem;border-radius:50%;background:${f.color || '#ddd'};display:inline-block;border:1px solid rgba(0,0,0,.15)"></span>
     <strong style="min-width:120px">${f.name}${f.default ? ' (default)' : ''}</strong>
     <input data-fid="${f.id}" class="form-control form-control-sm" style="width:5rem" value="${f.icon || '📁'}" title="Icon"/>
-    <input data-fid="${f.id}" type="color" class="form-control form-control-sm" style="width:3rem;padding:.2rem" value="${f.color || '#00d4c8'}" title="Color"/>
+    <input data-fid="${f.id}" type="color" class="form-control form-control-sm" style="width:3rem;padding:.2rem" value="${f.color || '#c2410c'}" title="Color"/>
   `;
     foldersManage.appendChild(row);
   });

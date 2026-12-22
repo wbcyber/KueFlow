@@ -1,9 +1,8 @@
 :root {
-  --accent: #00d4c8;
-  --highlight: #ffb020;
+  --accent-bright: #ff8a3d;
   --navy: #0b1b3a;
-  --paper: #f6f8fb;
-  --surface-dark: rgba(11, 27, 58, .72);
+  --paper: #f9fafb;
+  --surface-dark: rgba(11, 27, 58, .92);
   --speed: .35s;
   --radius: clamp(20px, 2.6vw, 34px);
 }
@@ -20,7 +19,7 @@ body {
   padding: 0;
   overflow: hidden;
   font-family: Inter, Geist, "Segoe UI", sans-serif;
-  background-color: var(--navy);
+  background: linear-gradient(135deg, #071127 0%, #0b1b3a 62%, #14264a 100%);
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -30,6 +29,7 @@ body {
 body.light {
   color: var(--navy);
   background-color: var(--paper);
+  background-image: none;
 }
 
 body.dark {
@@ -61,18 +61,18 @@ body.fullclock .wrap {
   min-height: 0;
   border: 1px solid rgba(246, 248, 251, .22);
   border-radius: var(--radius);
-  background: rgba(246, 248, 251, .78);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .92), rgba(234, 244, 244, .76));
   color: var(--navy);
   text-align: center;
   backdrop-filter: blur(16px) saturate(125%);
   -webkit-backdrop-filter: blur(16px) saturate(125%);
-  box-shadow: 0 22px 60px rgba(5, 14, 31, .2);
+  box-shadow: 0 22px 60px rgba(3, 23, 27, .28);
   transition: opacity var(--speed), transform var(--speed), background-color var(--speed), border-color var(--speed);
 }
 
 body.dark .glass {
   border-color: rgba(246, 248, 251, .15);
-  background: var(--surface-dark);
+  background: linear-gradient(145deg, rgba(11, 27, 58, .96), rgba(20, 38, 74, .9));
   color: var(--paper);
 }
 
@@ -83,14 +83,18 @@ body.dark .glass {
 }
 
 #activityPanel .timer {
-  color: inherit;
+  color: #ffffff;
   font-size: clamp(5rem, 20vw, 27rem);
   font-weight: 740;
   font-variant-numeric: tabular-nums;
   letter-spacing: -.075em;
   line-height: .84;
-  text-shadow: 0 8px 26px rgba(11, 27, 58, .12);
+  text-shadow: 0 8px 26px rgba(3, 23, 27, .22);
   transition: font-size var(--speed), color var(--speed);
+}
+
+body.light #activityPanel .timer {
+  color: #0b1b3a;
 }
 
 #activityPanel .name {
@@ -106,7 +110,7 @@ body.dark .glass {
 #activityPanel .status {
   min-height: 1.3em;
   margin-top: .7em;
-  color: var(--accent);
+  color: inherit;
   font-size: clamp(1rem, 2.6vw, 3.2rem);
   font-weight: 600;
 }
@@ -117,13 +121,13 @@ body.dark .glass {
   font-variant-numeric: tabular-nums;
   letter-spacing: -.065em;
   line-height: .9;
-  text-shadow: 0 8px 26px rgba(11, 27, 58, .12);
+  text-shadow: 0 8px 26px rgba(3, 23, 27, .22);
 }
 
 .clock .ampm {
   display: inline-block;
   margin-left: .16em;
-  color: var(--accent);
+  color: var(--accent-bright);
   font-size: .28em;
   font-weight: 650;
   letter-spacing: .02em;
@@ -145,15 +149,17 @@ body.fullclock #clockPanel .clock {
 
 .blink {
   animation: blink-highlight 1s step-start infinite;
+  color: #ef4444 !important;
+  text-shadow: 0 8px 26px rgba(239, 68, 68, .42) !important;
 }
 
 @keyframes blink-highlight {
   0%, 100% {
-    color: #e23f4f;
+    opacity: 1;
   }
 
   50% {
-    color: #f6f8fb;
+    opacity: .55;
   }
 }
 
@@ -167,7 +173,7 @@ body.fullclock #clockPanel .clock {
 }
 
 #logo {
-  background: url("dc_logo_bg.png") center / contain no-repeat;
+  background: url("logo.png") center / contain no-repeat;
   background-color: transparent;
 }
 
